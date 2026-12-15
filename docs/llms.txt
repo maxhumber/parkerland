@@ -1,0 +1,74 @@
+# [Parkerland](https://maxhumber.github.io/parkerland/)
+
+Places in K. J. Parker’s Siege, Corax, and Loyal Opposition trilogies.
+Each link opens the map at that place and shows the passages from the books.
+
+- [Aelia](https://maxhumber.github.io/parkerland/#aelia) A republic on the southern shore of the Middle Sea.
+- [Ancola](https://maxhumber.github.io/parkerland/#ancola) A region at the top end of the Friendly Sea with harsh seasonal swings.
+- [Angkola](https://maxhumber.github.io/parkerland/#angkola) The Angkolans built a replica of the imperial citadel here.
+- [Antecyrene](https://maxhumber.github.io/parkerland/#antecyrene) Home to a mountain of cast stone.
+- [Anticonessus](https://maxhumber.github.io/parkerland/#anticonessus) Stretches from the Olbian Gates to the Golden Sea, across the Conessus on the Sashan border.
+- [Aram Chantat](https://maxhumber.github.io/parkerland/#aram-chantat) The Aram Chantat arrived a day after the battle.
+- [Auxentia City](https://maxhumber.github.io/parkerland/#auxentia-city) A centre of the slave trade on the Friendly Sea.
+- [Bay of Mahec](https://maxhumber.github.io/parkerland/#bay-of-mahec) Three cities share this warm estuary.
+- [Bel Semplan](https://maxhumber.github.io/parkerland/#bel-semplan) A short boat ride from the City.
+- [Beloisa](https://maxhumber.github.io/parkerland/#beloisa) A market port on the Friendly Sea.
+- [Bitter Sea](https://maxhumber.github.io/parkerland/#bitter-sea)
+- [Blemya](https://maxhumber.github.io/parkerland/#blemya) The destination of a shipload of lemons.
+- [Blemyan Gulf](https://maxhumber.github.io/parkerland/#blemyan-gulf) Picron Oistun and Timaressa lie on this gulf.
+- [Boc Bohec](https://maxhumber.github.io/parkerland/#boc-bohec) Ships pay harbour dues here.
+- [Busta Sagittarum](https://maxhumber.github.io/parkerland/#busta-sagittarum) The port has a long breakwater and deep-water berths on the north side.
+- [Choris](https://maxhumber.github.io/parkerland/#choris) The religious council meets here.
+- [Conessus](https://maxhumber.github.io/parkerland/#conessus) A wide, fast river that runs down from the Epsa Mountains.
+- [Cure Hardy](https://maxhumber.github.io/parkerland/#cure-hardy) One of the Dejauzi nations.
+- [Dui Chirra](https://maxhumber.github.io/parkerland/#dui-chirra) Sirupat’s walled capital sits four miles up an estuary.
+- [Echmen](https://maxhumber.github.io/parkerland/#echmen) An empire in the far east.
+- [Eichestam](https://maxhumber.github.io/parkerland/#eichestam) A remote abbey in Permia.
+- [Essecuivo](https://maxhumber.github.io/parkerland/#essecuivo) The western edge of the known world.
+- [Friendly Sea](https://maxhumber.github.io/parkerland/#friendly-sea) Beloisa and Auxentia City lie on its shores.
+- [Golden Sea](https://maxhumber.github.io/parkerland/#golden-sea) Despite the name, it’s a lake at the foot of the Naxa Mountains.
+- [Hedric’s Barrow](https://maxhumber.github.io/parkerland/#hedric-s-barrow) A landmark on the border of the Mesoge.
+- [Hetsuan](https://maxhumber.github.io/parkerland/#hetsuan) Praeclara was killed by the roadside here.
+- [Hrafnsvik](https://maxhumber.github.io/parkerland/#hrafnsvik) A timber port in the northern Mesoge.
+- [Hus](https://maxhumber.github.io/parkerland/#hus) A queen rules this Dejauzi nation.
+- [Husaness](https://maxhumber.github.io/parkerland/#husaness) Sigelaf killed Brother Audun here.
+- [Kouden](https://maxhumber.github.io/parkerland/#kouden) Gisli received his travel money here.
+- [Laugar](https://maxhumber.github.io/parkerland/#laugar) A herring port about two hundred miles south of Husaness.
+- [Lax](https://maxhumber.github.io/parkerland/#lax) The estuary is a day and a half from Ontae.
+- [Leerstad](https://maxhumber.github.io/parkerland/#leerstad) Home to the Golden Star monastery, north of Choris.
+- [Locaria](https://maxhumber.github.io/parkerland/#locaria) Ships from the City raided this port.
+- [Luzir Soleth](https://maxhumber.github.io/parkerland/#luzir-soleth) A Dejauzi nation southwest of Aram no Vei.
+- [Mavais](https://maxhumber.github.io/parkerland/#mavais) The bookshop here burned down.
+- [Merebarton](https://maxhumber.github.io/parkerland/#merebarton) Gisli and Svangerd have both been here.
+- [Mesembrotia](https://maxhumber.github.io/parkerland/#mesembrotia) On the northern coast opposite Ogyge.
+- [Mesoge](https://maxhumber.github.io/parkerland/#mesoge) Ranching country.
+- [Mezentia](https://maxhumber.github.io/parkerland/#mezentia) Known for its rosewater distilleries.
+- [Middle Sea](https://maxhumber.github.io/parkerland/#middle-sea) Aelia lies on its southern shore.
+- [Midons](https://maxhumber.github.io/parkerland/#midons) Saevus may have glimpsed Midons in the distance.
+- [Ogiv](https://maxhumber.github.io/parkerland/#ogiv) An Iron Rose convent on the far side of Ancola.
+- [Ogyge](https://maxhumber.github.io/parkerland/#ogyge) The Silver Apple monastery stands on this island.
+- [Olbia](https://maxhumber.github.io/parkerland/#olbia) A shipbuilding port on the Ostar.
+- [Olbian Gates](https://maxhumber.github.io/parkerland/#olbian-gates) Possibly a pass at the southwestern edge of Anticonessus.
+- [Orvarfell](https://maxhumber.github.io/parkerland/#orvarfell) A fell in the Mesoge.
+- [Ostar](https://maxhumber.github.io/parkerland/#ostar) The Vanipa joins the Ostar near Olbia.
+- [Permia](https://maxhumber.github.io/parkerland/#permia) The northern end of the Great Southern Road.
+- [River Lox](https://maxhumber.github.io/parkerland/#lox) The Lox cuts across the Mesoge. Iron ore often turns the water red.
+- [Robur](https://maxhumber.github.io/parkerland/#robur)
+- [Sashan](https://maxhumber.github.io/parkerland/#sashan) A naval power across the sea to the east of Scona.
+- [Scoira Limen](https://maxhumber.github.io/parkerland/#scoira-limen) Felix joined his Lancers regiment here.
+- [Scona](https://maxhumber.github.io/parkerland/#scona) The steward who works for Saevus’s father lives here.
+- [Segwald](https://maxhumber.github.io/parkerland/#segwald) Home to the Flawless Diamond abbey.
+- [Siaxar River](https://maxhumber.github.io/parkerland/#siaxar) The world’s longest river flows south into the Friendly Sea.
+- [Silver Apple](https://maxhumber.github.io/parkerland/#silver-apple) Thieves stole books from this monastery on Ogyge.
+- [Simocat](https://maxhumber.github.io/parkerland/#simocat) Erriman offered to buy out Saevus here.
+- [Sirupat](https://maxhumber.github.io/parkerland/#sirupat) An island kingdom with its capital at Dui Chirra.
+- [Spendone forest](https://maxhumber.github.io/parkerland/#spendone-forest)
+- [Spire Cross](https://maxhumber.github.io/parkerland/#spire-cross) A stop on the way into the Mesoge.
+- [Suda](https://maxhumber.github.io/parkerland/#suda) A fortified Sashan port with a quarter of a million inhabitants.
+- [Sunelonti](https://maxhumber.github.io/parkerland/#sunelonti) Once a port, now a fishing town on the western shore of the Friendly Sea.
+- [the Armpit](https://maxhumber.github.io/parkerland/#armpit) A possible site for a colony.
+- [Tin Chirra](https://maxhumber.github.io/parkerland/#tin-chirra) Site of an Echmen provincial governor’s treasury.
+- [Unnsvik](https://maxhumber.github.io/parkerland/#unnsvik) Rotlaug’s home in the Mesoge.
+- [Vanipa](https://maxhumber.github.io/parkerland/#vanipa) A tributary of the Ostar, southeast of the Mesoge.
+- [Vesani Republic](https://maxhumber.github.io/parkerland/#vesani-republic) Known for its fast messengers.
+- [Western Ocean](https://maxhumber.github.io/parkerland/#western-ocean) The sea route west from Angkola to Essecuivo.

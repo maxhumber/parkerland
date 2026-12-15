@@ -1,0 +1,978 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Parkerland | Map of K. J. Parker’s World</title>
+  <meta name="description" content="Explore K. J. Parker’s Siege, Corax, and Loyal Opposition trilogies on an unofficial map. Select a place to read the passages that put it there." />
+  <link rel="canonical" href="https://maxhumber.github.io/parkerland/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+  <link rel="alternate" type="text/markdown" href="llms.txt" title="Parkerland place list (Markdown)" />
+  <meta property="og:title" content="Parkerland | Map of K. J. Parker’s World" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://maxhumber.github.io/parkerland/" />
+  <meta property="og:description" content="An unofficial map of K. J. Parker’s Siege, Corax, and Loyal Opposition trilogies." />
+  <meta property="og:image" content="https://maxhumber.github.io/parkerland/og-map.png" />
+  <meta property="og:image:width" content="2400" />
+  <meta property="og:image:height" content="1260" />
+  <meta name="twitter:card" content="summary_large_image" />
+  <style>
+    :root {
+      --font-serif: Georgia, "Times New Roman", serif;
+      --font-sans: system-ui, -apple-system, sans-serif;
+      --text-xs: 12px;
+      --text-sm: 13px;
+      --text-md: 16px;
+      --text-lg: 22px;
+      --text-xl: 28px;
+      --ink: #242925;
+      --muted: #626862;
+      --accent: #2d5561;
+      --surface: #fffefa;
+      --surface-subtle: #faf9f4;
+      --border: #e4e5df;
+      --pill: #ecece6;
+      --sea: #bfd2d6;
+      --radius: 8px;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; color: var(--ink); font: var(--text-sm)/1.5 var(--font-sans); }
+    main, #map-frame { position: absolute; inset: 0; overflow: hidden; }
+    #map-frame { background: var(--sea); cursor: grab; }
+    #map-frame:active { cursor: grabbing; }
+    canvas { display: block; width: 100%; height: 100%; }
+    header, #drawer, #about { position: absolute; background: var(--surface); border-radius: var(--radius); }
+    #about { bottom: 16px; left: 16px; padding: 8px 12px; }
+    .drawer-body a { color: var(--accent); }
+    .drawer-body p { margin: 10px 0; }
+    .drawer-body hr { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
+    .drawer-body details { margin: 12px 0; border: 1px solid var(--border); border-radius: 6px; padding: 8px 12px; background: var(--surface-subtle); }
+    .drawer-body summary { cursor: pointer; font-weight: 600; }
+    .drawer-body details h4 { margin: 12px 0 4px; font: 600 var(--text-xs)/1.3 var(--font-sans); color: var(--muted); text-transform: uppercase; letter-spacing: 0.04em; }
+    .drawer-body ol { margin: 6px 0 10px; padding-left: 20px; }
+    .drawer-body ol li { margin: 4px 0; }
+    .stats-row, .drawer-footer, .quote-meta, .aliases-row { color: var(--muted); font: var(--text-xs)/1.5 var(--font-sans); }
+    .stats-row { margin: 0 0 10px; }
+    .conf-list { display: grid; grid-template-columns: auto 1fr; gap: 8px 10px; align-items: baseline; margin: 10px 0 0; }
+    .conf-row { display: flex; align-items: baseline; gap: 8px; margin: 8px 0 12px; }
+    .conf-pill { display: inline-block; font: 600 var(--text-xs)/1.3 var(--font-sans); padding: 2px 9px; border-radius: 999px; background: var(--pill); color: var(--ink); text-align: center; flex-shrink: 0; }
+    .conf-pill.conf-high { background: #e1ece3; color: #22462b; }
+    .conf-pill.conf-medium { background: #f2ead6; color: #5b4317; }
+    .conf-pill.conf-low { background: #ecece6; color: #4e544e; }
+    .aliases-row { margin: 6px 0 10px; }
+    header {
+      top: 16px;
+      left: 16px;
+      z-index: 1;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      padding: 6px 12px;
+    }
+    header h1 {
+      margin: 0;
+      font: var(--text-md)/1 var(--font-serif);
+      padding-right: 12px;
+      border-right: 1px solid var(--border);
+      white-space: nowrap;
+    }
+    #og-badge {
+      display: none;
+      position: absolute;
+      bottom: 24px;
+      left: 28px;
+      background: rgba(255, 254, 250, 0.94);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 14px 20px;
+      box-shadow: 0 4px 20px rgba(36, 41, 37, 0.08);
+    }
+    #og-badge .og-title { font: var(--text-xl)/1.15 var(--font-serif); margin: 0; }
+    #og-badge .og-sub { font: var(--text-sm)/1.4 var(--font-sans); color: var(--muted); margin: 4px 0 0; }
+    body.og-mode header, body.og-mode #about, body.og-mode #drawer { display: none !important; }
+    body.og-mode #og-badge { display: block; }
+    input, select, button { font: inherit; color: inherit; }
+    select, button, input[type="search"] { background: none; border: 0; padding: 5px 0; }
+    button, select { cursor: pointer; }
+    button:hover { text-decoration: underline; }
+    input[type="search"] { width: 140px; }
+    #drawer {
+      inset: 16px 16px auto auto;
+      max-height: calc(100% - 32px);
+      overflow: hidden;
+      z-index: 2;
+      width: 360px;
+      display: none;
+      flex-direction: column;
+    }
+    #drawer.open { display: flex; }
+    .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; flex-shrink: 0; }
+    h2 { margin: 0; font: var(--text-lg)/1.2 var(--font-serif); }
+    h3 { margin: 20px 0 6px; font: var(--text-md)/1.3 var(--font-serif); }
+    .close-btn { font-size: var(--text-lg); width: 32px; }
+    .drawer-body { padding: 0 20px 24px; overflow-y: auto; }
+    .quote { margin: 12px 0 0; font: var(--text-sm)/1.55 var(--font-serif); }
+    .quote-meta { margin-top: 3px; }
+    .rel-group { padding: 12px 0; border-bottom: 1px solid var(--border); }
+    .rel-group:last-of-type { border-bottom: 0; }
+    .rel-link { display: inline-flex; align-items: center; gap: 5px; padding: 0; font: 600 var(--text-sm)/1.3 var(--font-sans); color: var(--accent); }
+    .rel-link:hover { text-decoration: underline; }
+    .rel-entry { margin-top: 8px; }
+    .rel-clue { font: 500 var(--text-xs)/1.4 var(--font-sans); color: var(--ink); display: flex; flex-wrap: wrap; align-items: center; gap: 6px; }
+    .rel-entry .quote { margin-top: 4px; padding-left: 10px; border-left: 2px solid var(--border); }
+    .conflict-box { margin: 12px 0; padding: 10px 12px; border-left: 3px solid #b57b3b; background: #faf5e8; border-radius: 0 6px 6px 0; font-size: var(--text-xs); line-height: 1.5; }
+    .conflict-title { font-weight: 600; color: #704917; margin-bottom: 3px; }
+    .conflict-box p { margin: 0; color: var(--ink); }
+    .conflict-tag { display: inline-block; font: 500 11px/1.3 var(--font-sans); padding: 1px 7px; border-radius: 999px; background: #f3e4c6; color: #704917; }
+    .filter-note { margin: 10px 0; padding: 8px 10px; border: 1px solid var(--border); border-radius: 6px; background: var(--surface-subtle); font-size: var(--text-xs); color: var(--muted); }
+    .filter-note button { padding: 0; color: var(--accent); font-weight: 600; }
+    #error { position: absolute; top: 45%; width: 100%; text-align: center; }
+    @media (max-width: 940px) {
+      #drawer { top: 74px; max-height: calc(100% - 90px); }
+    }
+    @media (max-width: 560px) {
+      #about { bottom: 10px; left: 10px; }
+      #drawer { inset: auto 10px 10px; width: auto; max-height: min(55%, 100% - 110px); }
+      header { inset: 10px 10px auto; display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; }
+      header h1 { padding-right: 8px; }
+      input[type="search"] { width: 100%; min-width: 0; }
+    }
+  </style>
+  <noscript>
+    <style>
+      header, #about, #map-frame, #closeDrawer { display: none; }
+      #drawer { display: block; position: static; width: auto; max-height: 100%; overflow: auto; }
+    </style>
+  </noscript>
+</head>
+<body>
+  <header aria-label="Map controls">
+    <h1>Parkerland</h1>
+    <input id="search" type="search" placeholder="Find a place" aria-label="Find a place" />
+    <select id="seriesFilter" aria-label="Series"><option value="">All series</option></select>
+  </header>
+  <main>
+    <div id="map-frame">
+      <canvas id="atlas" aria-label="Map of Parkerland">
+        <p><a href="llms.txt">Browse the places on the map</a></p>
+      </canvas>
+      <p id="error" role="alert" hidden></p>
+    </div>
+
+    <div id="og-badge" aria-hidden="true">
+      <div class="og-title">Parkerland</div>
+      <div class="og-sub">Map of K. J. Parker’s world · 9 books · 69 places</div>
+    </div>
+
+    <button id="about" aria-controls="drawer">About</button>
+    <aside id="drawer" aria-labelledby="drawerTitle">
+      <div class="drawer-head">
+        <h2 id="drawerTitle">About Parkerland</h2>
+        <button class="close-btn" id="closeDrawer" title="Close">&times;</button>
+      </div>
+      <div class="drawer-body" id="drawerBody">
+        <p class="stats-row" id="aboutStats">9 books · 164 chapters · 69 places · 220 clues</p>
+        <p>K. J. Parker’s <i>Siege</i>, <i>Corax</i>, and <i>Loyal Opposition</i> trilogies share a world. None of the nine books comes with a map.</p>
+        <p>I used directions, distances, and travel times from the books to work out where each place might be. The coastlines, rivers, and borders are rough guesses. The map isn’t to scale.</p>
+        <p>Where the books contradict each other, the map follows the fuller scene or majority of clues and notes the conflict in the sidebar.</p>
+        <p>Select a place to read the passages that put it there. Watch out for spoilers.</p>
+        <details>
+          <summary>All nine books</summary>
+          <h4>Siege</h4>
+          <ol>
+            <li>Sixteen Ways to Defend a Walled City</li>
+            <li>How to Rule an Empire and Get Away With It</li>
+            <li>A Practical Guide to Conquering the World</li>
+          </ol>
+          <h4>Corax</h4>
+          <ol>
+            <li>Saevus Corax Deals With the Dead</li>
+            <li>Saevus Corax Captures the Castle</li>
+            <li>Saevus Corax Gets Away With Murder</li>
+          </ol>
+          <h4>Loyal Opposition</h4>
+          <ol>
+            <li>Sister Svangerd and the Not Quite Dead</li>
+            <li>Sister Svangerd and the Devil You Know</li>
+            <li>Sister Svangerd and the Chosen One</li>
+          </ol>
+        </details>
+        <hr />
+        <h3>Confidence</h3>
+        <div class="conf-list">
+          <span class="conf-pill conf-high">High</span><span>Bearings from several books agree.</span>
+          <span class="conf-pill conf-medium">Medium</span><span>Direction is clearer than distance.</span>
+          <span class="conf-pill conf-low">Low</span><span>Distance or indirect clues only.</span>
+        </div>
+        <hr />
+        <p class="drawer-footer">
+          <a href="llms.txt">Place index</a> · <a href="https://github.com/maxhumber/parkerland" target="_blank" rel="noopener">GitHub ↗</a><br />
+          Quotes © K. J. Parker.
+        </p>
+      </div>
+    </aside>
+  </main>
+
+  <script src="atlas.js"></script>
+  <script>
+    const canvas = document.getElementById("atlas");
+    const ctx = canvas.getContext("2d");
+    const frame = document.getElementById("map-frame");
+    const drawer = document.getElementById("drawer");
+    const drawerBody = document.getElementById("drawerBody");
+    const search = document.getElementById("search");
+    const seriesFilter = document.getElementById("seriesFilter");
+    let visibleNodes = [];
+
+    const atlas = typeof atlasData === "undefined" ? null : atlasData;
+    const geometry = atlas && compileGeometry(atlas);
+    if (atlas) {
+      document.getElementById("aboutStats").textContent =
+        `9 books · 164 chapters · ${atlas.node_ids.length} places · ${atlas.edges.length} clues`;
+    }
+    const aboutHTML = drawerBody.innerHTML;
+    let selectedNodeId = null;
+    let hoveredNodeId = null;
+
+    let tx = 0, ty = 0, scale = 1;
+    let drag = null;
+    let rafPending = false;
+    let hitTargets = [];
+
+    function esc(s) {
+      return String(s || "").replace(/[&<>"']/g, c => ({
+        "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;"
+      }[c]));
+    }
+
+    function resizeCanvas() {
+      const dpr = Math.min(window.devicePixelRatio || 1, 2);
+      const rect = frame.getBoundingClientRect();
+      canvas.width = Math.round(rect.width * dpr);
+      canvas.height = Math.round(rect.height * dpr);
+      ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
+      requestDraw();
+    }
+
+    function requestDraw() {
+      if (rafPending) return;
+      rafPending = true;
+      requestAnimationFrame(() => {
+        rafPending = false;
+        draw();
+      });
+    }
+
+    function union(paths) {
+      const result = new Path2D();
+      for (const path of paths) result.addPath(new Path2D(path));
+      return result;
+    }
+
+    function compileGeometry(data) {
+      const continents = [];
+      for (const [index, realms] of Map.groupBy(data.territories, t => t.land)) {
+        continents.push({
+          coast: new Path2D(data.land_paths[index]),
+          borders: union(realms.flatMap(t => t.paths)),
+          realms: realms.map(t => ({ ...t, union: union(t.paths) })),
+        });
+      }
+      return {
+        continents,
+        shelfUnion: union(data.shelf_paths),
+        landUnion: union(data.land_paths),
+        riverPaths: data.rivers.map(({ points }) => {
+          const path = new Path2D();
+          path.moveTo(...points[0]);
+          for (let i = 1; i < points.length; i++) {
+            const [px, py] = points[i - 1], [x, y] = points[i];
+            path.quadraticCurveTo(px, py, (px + x) / 2, (py + y) / 2);
+          }
+          path.lineTo(...points.at(-1));
+          return path;
+        }),
+      };
+    }
+
+    function landBounds() {
+      let minX = Infinity, minY = Infinity, maxX = -Infinity, maxY = -Infinity;
+      for (const path of atlas.land_paths) {
+        for (const token of path.split(" ")) {
+          if (!token.includes(",")) continue;
+          const [x, y] = token.split(",").map(Number);
+          if (x < minX) minX = x;
+          if (x > maxX) maxX = x;
+          if (y < minY) minY = y;
+          if (y > maxY) maxY = y;
+        }
+      }
+      return [minX, minY, maxX - minX, maxY - minY];
+    }
+
+    function fitMap() {
+      const og = document.body.classList.contains("og-mode");
+      const [bx, by, bw, bh] = og ? landBounds() : atlas.bounds;
+      const rect = frame.getBoundingClientRect();
+      const fill = og ? 0.94 : 0.88;
+      scale = Math.min((rect.width * fill) / bw, (rect.height * fill) / bh);
+      tx = rect.width / 2 - (bx + bw / 2) * scale + (og ? 36 : 0);
+      ty = rect.height / 2 - (by + bh / 2) * scale;
+      requestDraw();
+    }
+
+    function fill(color) {
+      ctx.fillStyle = color;
+      ctx.fill();
+    }
+
+    function stroke(color, width) {
+      ctx.strokeStyle = color;
+      ctx.lineWidth = width;
+      ctx.stroke();
+    }
+
+    function circle(x, y, radius, color) {
+      ctx.beginPath();
+      ctx.arc(x, y, radius, 0, Math.PI * 2);
+      if (color) fill(color);
+    }
+
+    function drawMountainRange(x, y, s) {
+      const peaks = [[-22, 6, 0.72], [-10, 2, 0.95], [4, 7, 0.85], [16, 4, 0.78], [26, 8, 0.65]];
+      for (const [ox, oy, k] of peaks) {
+        const px = x + ox * s, py = y + oy * s;
+        const w = 13 * k * s, h = 15 * k * s;
+        ctx.beginPath();
+        ctx.moveTo(px - w, py);
+        ctx.lineTo(px, py - h);
+        ctx.lineTo(px + w, py);
+        ctx.closePath();
+        fill("#e5d5b4");
+        stroke("#5a4632", 1.05 / Math.sqrt(scale));
+        ctx.beginPath();
+        ctx.moveTo(px, py - h);
+        ctx.lineTo(px + w, py);
+        ctx.lineTo(px + w * 0.15, py);
+        ctx.closePath();
+        fill("rgba(138, 113, 80, 0.45)");
+      }
+    }
+
+    function drawForestGrove(x, y) {
+      const trees = [[-13, 3], [-5, -4], [4, -2], [13, 3], [-9, 8], [1, 7], [9, 9]];
+      for (const [ox, oy] of trees) {
+        const px = x + ox, py = y + oy;
+        circle(px, py - 3.5, 4.2, "#91a475");
+        stroke("#4d5e3b", 0.85 / Math.sqrt(scale));
+        ctx.beginPath();
+        ctx.moveTo(px, py + 0.5);
+        ctx.lineTo(px, py + 3.5);
+        ctx.strokeStyle = "#5c4835";
+        ctx.stroke();
+      }
+    }
+
+    function drawSettlement(n, x, y, isSel, isShared) {
+      ctx.save();
+      ctx.translate(x, y);
+      ctx.scale(1 / scale, 1 / scale);
+      if (n.kind === "port" || n.kind === "settlement") {
+        const r = n.mention_count >= 10 || isShared ? 5.5 : 4;
+        circle(0, 0, r + 2, "#fbf4e3");
+        ctx.lineWidth = isSel ? 2.4 : 1.3;
+        ctx.strokeStyle = isSel ? "#8f2d22" : "#2a2016";
+        ctx.stroke();
+        circle(0, 0, r * 0.55, isShared ? "#8f2d22" : "#3a2c1e");
+      } else if (n.kind === "fortress") {
+        const tower = new Path2D("M-5 5V-4H-3V-2H-1V-4H1V-2H3V-4H5V5Z");
+        ctx.fillStyle = "#d9c69f";
+        ctx.fill(tower);
+        ctx.strokeStyle = isSel ? "#8f2d22" : "#2a2016";
+        ctx.lineWidth = 1.3;
+        ctx.stroke(tower);
+      } else if (n.kind === "monastery") {
+        circle(0, 0, 3.5, "#efe3c6");
+        stroke("#3a2c1e", 1.2);
+        ctx.beginPath();
+        ctx.moveTo(0, -9); ctx.lineTo(0, 0); ctx.moveTo(-3, -6); ctx.lineTo(3, -6);
+        stroke("#6c3f5b", 1.5);
+      } else {
+        circle(0, 0, 3.2, "#fbf4e3");
+        stroke(isSel ? "#8f2d22" : "#3a2c1e", 1.2);
+      }
+      if (isSel) {
+        circle(0, 0, 12);
+        ctx.strokeStyle = "#8f2d22";
+        ctx.lineWidth = 1.5;
+        ctx.setLineDash([3, 3]);
+        ctx.stroke();
+      }
+      ctx.restore();
+    }
+
+    function draw() {
+      if (!atlas) return;
+      const { width, height } = frame.getBoundingClientRect();
+      drawOcean(width, height);
+      ctx.save();
+      ctx.translate(tx, ty);
+      ctx.scale(scale, scale);
+      ctx.lineJoin = "round";
+      ctx.lineCap = "round";
+      drawLand();
+      drawUncertainty();
+      const markers = drawMarkers();
+      ctx.restore();
+      drawLabels(markers, width, height);
+    }
+
+    function drawOcean(W, H) {
+      const grad = ctx.createRadialGradient(W * 0.5, H * 0.48, 40, W * 0.5, H * 0.5, Math.max(W, H) * 0.72);
+      grad.addColorStop(0, "#cfe1e4");
+      grad.addColorStop(0.6, "#bfd2d6");
+      grad.addColorStop(1, "#a7bfc5");
+      ctx.fillStyle = grad;
+      ctx.fillRect(0, 0, W, H);
+
+      ctx.save();
+      ctx.strokeStyle = "rgba(85, 114, 122, 0.075)";
+      ctx.lineWidth = 0.8;
+      const gridStep = 110 * Math.pow(2, Math.floor(Math.log2(1 / Math.max(scale, 0.1))));
+      const wx0 = -tx / scale, wy0 = -ty / scale;
+      const wx1 = (W - tx) / scale, wy1 = (H - ty) / scale;
+      ctx.beginPath();
+      for (let gx = Math.floor(wx0 / gridStep) * gridStep; gx <= wx1; gx += gridStep) {
+        const sx = gx * scale + tx;
+        ctx.moveTo(sx, 0); ctx.lineTo(sx, H);
+      }
+      for (let gy = Math.floor(wy0 / gridStep) * gridStep; gy <= wy1; gy += gridStep) {
+        const sy = gy * scale + ty;
+        ctx.moveTo(0, sy); ctx.lineTo(W, sy);
+      }
+      ctx.stroke();
+      ctx.restore();
+    }
+
+    function drawLand() {
+      ctx.fillStyle = "rgba(218, 232, 234, 0.55)";
+      ctx.fill(geometry.shelfUnion, "evenodd");
+      ctx.strokeStyle = "rgba(105, 140, 150, 0.55)";
+      ctx.lineWidth = 1.1 / scale;
+      ctx.setLineDash([6 / scale, 4 / scale]);
+      ctx.stroke(geometry.shelfUnion);
+      ctx.setLineDash([]);
+      ctx.fillStyle = "#efe3c6";
+      ctx.fill(geometry.landUnion, "evenodd");
+      ctx.save();
+      ctx.clip(geometry.landUnion, "evenodd");
+      drawTerritories(fillRealms);
+      drawHighlands();
+      ctx.strokeStyle = "rgba(165, 138, 96, 0.42)";
+      ctx.lineWidth = 10 / Math.sqrt(scale);
+      ctx.stroke(geometry.landUnion);
+      drawTerritories(strokeBorders);
+      ctx.restore();
+      ctx.strokeStyle = "#564330";
+      ctx.lineWidth = 1.8 / Math.sqrt(scale);
+      ctx.stroke(geometry.landUnion);
+      geometry.riverPaths.forEach(path => {
+        ctx.strokeStyle = "#4d869c";
+        ctx.lineWidth = 2.0 / Math.sqrt(scale);
+        ctx.lineCap = "round";
+        ctx.stroke(path);
+      });
+    }
+
+    function drawTerritories(paint) {
+      for (const continent of geometry.continents) {
+        ctx.save();
+        ctx.clip(continent.coast);
+        paint(continent);
+        ctx.restore();
+      }
+    }
+
+    function fillRealms({ realms }) {
+      for (const realm of realms) {
+        ctx.globalAlpha = selectedNodeId === realm.id ? 0.34 : 0.22;
+        ctx.fillStyle = realm.color;
+        ctx.fill(realm.union, "evenodd");
+      }
+    }
+
+    function strokeBorders({ realms, borders }) {
+      ctx.strokeStyle = "rgba(107, 79, 58, 0.58)";
+      ctx.lineWidth = Math.max(1 / scale, 1.2 / Math.sqrt(scale));
+      ctx.stroke(borders);
+      const selected = realms.find(t => t.id === selectedNodeId);
+      if (selected) {
+        ctx.strokeStyle = "#8f2d22";
+        ctx.lineWidth = 2 / Math.sqrt(scale);
+        ctx.stroke(selected.union);
+      }
+    }
+
+    function drawHighlands() {
+      for (const [x, y, radius] of atlas.highlands) {
+        const shade = ctx.createRadialGradient(x, y, 0, x, y, radius);
+        shade.addColorStop(0, "rgba(205, 184, 142, 0.38)");
+        shade.addColorStop(1, "rgba(205, 184, 142, 0)");
+        ctx.fillStyle = shade;
+        ctx.fillRect(x - radius, y - radius, radius * 2, radius * 2);
+      }
+    }
+
+    function filterPlaces() {
+      const query = search.value.trim().toLowerCase();
+      const series = seriesFilter.value;
+      visibleNodes = atlas.node_ids.map(id => atlas.nodes[id]).filter(n => {
+        if (series && !n.series.includes(series)) return false;
+        return !query || [n.name, ...n.aliases, n.summary].join(" ").toLowerCase().includes(query);
+      });
+      requestDraw();
+    }
+
+    function drawUncertainty() {
+      const sig = atlas.nodes[selectedNodeId]?.uncertainty;
+      if (!sig || sig <= 12) return;
+      const [sxW, syW] = atlas.coords[selectedNodeId];
+      ctx.save();
+      ctx.beginPath();
+      ctx.arc(sxW, syW, Math.min(sig, 260), 0, Math.PI * 2);
+      ctx.fillStyle = "rgba(143, 45, 34, 0.06)";
+      ctx.fill();
+      ctx.strokeStyle = "rgba(143, 45, 34, 0.35)";
+      ctx.lineWidth = 1.2 / scale;
+      ctx.setLineDash([6 / scale, 4 / scale]);
+      ctx.stroke();
+      ctx.setLineDash([]);
+      ctx.restore();
+    }
+
+    function isRegionPlace(n) {
+      return n.kind === "realm" || n.kind === "plain_or_desert";
+    }
+
+    function drawMarkers() {
+      visibleNodes.forEach(n => {
+        const [x, y] = atlas.coords[n.id];
+        if (n.terrain === "mountain") drawMountainRange(x, y, n.mention_count >= 4 ? 1.1 : 0.88);
+        else if (n.terrain === "forest") drawForestGrove(x, y);
+      });
+
+      const markers = [];
+      visibleNodes.forEach(n => {
+        if (n.terrain === "water" || n.terrain === "mountain" || n.terrain === "forest" || n.terrain === "river") return;
+        if (isRegionPlace(n)) return;
+        const [x, y] = atlas.coords[n.id];
+        markers.push({ x: x * scale + tx, y: y * scale + ty });
+        drawSettlement(n, x, y, selectedNodeId === n.id, n.series.length > 1);
+      });
+      return markers;
+    }
+
+    function labelStyle(n, major, selected, hovered) {
+      if (n.terrain === "water") {
+        return { fontSize: major ? 16 : 13, style: "italic", fill: "#24556b", offset: 4 };
+      }
+      if (isRegionPlace(n)) {
+        const fill = selected ? "#8f2d22" : "rgba(74, 56, 38, 0.82)";
+        return { fontSize: major ? 12 : 10, style: major ? "bold" : "", fill, offset: 4 };
+      }
+      if (n.terrain === "mountain" || n.terrain === "forest") {
+        return { fontSize: 11, style: "italic", fill: "#4c3b2a", offset: 18 };
+      }
+      if (n.terrain === "river") {
+        return { fontSize: 11, style: "italic", fill: "#27586e", offset: -8 };
+      }
+      const fill = selected || hovered ? "#8f2d22" : "#242925";
+      return { fontSize: major ? 13 : 11, style: major || selected ? "bold" : "", fill, offset: -18 };
+    }
+
+    function drawLabels(markers, W, H) {
+      hitTargets = [];
+      const placedBoxes = [];
+      const padBox = (x, y, w, h) => ({ x1: x - w / 2 - 4, y1: y - h / 2 - 2, x2: x + w / 2 + 4, y2: y + h / 2 + 2 });
+      const collides = (b) => placedBoxes.some(o => !(b.x2 < o.x1 || b.x1 > o.x2 || b.y2 < o.y1 || b.y1 > o.y2));
+
+      const priority = n => (n.id === selectedNodeId ? 999 : n.id === hoveredNodeId ? 500 : 0)
+        + (n.series.length > 1 ? 30 : 0) + n.mention_count * 2 + (n.terrain === "water" ? 15 : 0);
+      const sorted = visibleNodes.toSorted((a, b) => priority(b) - priority(a));
+      const coversMarker = box => markers.some(p =>
+        p.x + 7 > box.x1 && p.x - 7 < box.x2 && p.y + 7 > box.y1 && p.y - 7 < box.y2);
+
+      sorted.forEach(n => {
+        const [wx, wy] = atlas.coords[n.id];
+        const sx = wx * scale + tx;
+        const sy = wy * scale + ty;
+        if (sx < -80 || sx > W + 80 || sy < -60 || sy > H + 60) return;
+
+        const isSel = selectedNodeId === n.id;
+        const isHov = hoveredNodeId === n.id;
+        const isWater = n.terrain === "water";
+        const isRegion = isRegionPlace(n);
+
+        const target = { id: n.id, sx, sy, r: isRegion || isWater ? 26 : 14 };
+        hitTargets.push(target);
+
+        const major = n.mention_count >= 10;
+        const label = isRegion ? n.name.toUpperCase().split("").join(" ") : n.name;
+        const { fontSize, style, fill, offset } = labelStyle(n, major, isSel, isHov);
+        const ly = sy + offset;
+        ctx.font = `${style ? style + " " : ""}${fontSize}px Georgia, "Times New Roman", serif`;
+        const tw = ctx.measureText(label).width;
+        const positions = [[sx, ly], [sx, sy + 18], [sx, sy - 18]];
+        if (!isRegion && !isWater) {
+          positions.push([sx + tw / 2 + 12, sy], [sx - tw / 2 - 12, sy]);
+        }
+        const clear = positions.find(([x, y]) => {
+          const box = padBox(x, y, tw, fontSize + 2);
+          return !collides(box) && !coversMarker(box);
+        });
+        if (!clear && !isSel && !isHov && visibleNodes.length > 1) return;
+        const [lx, labelY] = clear ?? positions[0];
+        target.label = padBox(lx, labelY, tw, fontSize + 2);
+        placedBoxes.push(target.label);
+
+        ctx.textAlign = "center";
+        ctx.textBaseline = "middle";
+        if (!isWater) {
+          ctx.lineWidth = 3.2;
+          ctx.strokeStyle = "rgba(239, 227, 198, 0.9)";
+          ctx.strokeText(label, lx, labelY);
+        }
+        ctx.fillStyle = fill;
+        ctx.fillText(label, lx, labelY);
+      });
+    }
+
+    function pickNode(clientX, clientY) {
+      const rect = canvas.getBoundingClientRect();
+      const x = clientX - rect.left, y = clientY - rect.top;
+      let best = null, bestD = Infinity;
+      for (const t of hitTargets) {
+        const box = t.label;
+        if (box && x >= box.x1 && x <= box.x2 && y >= box.y1 && y <= box.y2) return t.id;
+        const d = Math.hypot(x - t.sx, y - t.sy);
+        if (d <= t.r && d < bestD) { best = t.id; bestD = d; }
+      }
+      return best;
+    }
+
+    function bookTitle(book) {
+      return book.split("-").map((word, i) => {
+        if (i && ["a", "an", "and", "the", "to"].includes(word)) return word;
+        return word.charAt(0).toUpperCase() + word.slice(1);
+      }).join(" ");
+    }
+
+    function cleanQuote(text) {
+      return String(text || "").trim().replace(/\s+/g, " ");
+    }
+
+    function quotesOverlap(a, b) {
+      if (!a || !b) return false;
+      const x = a.toLowerCase(), y = b.toLowerCase();
+      if (x.includes(y) || y.includes(x)) return true;
+      const probe = x.length <= y.length ? x : y;
+      const other = x.length <= y.length ? y : x;
+      return probe.length >= 40 && other.includes(probe.slice(0, 40));
+    }
+
+    function formatExcerpt(text) {
+      const cleaned = cleanQuote(text);
+      if (!cleaned) return "";
+      const left = cleaned.startsWith("“") ? "" : "“";
+      const right = cleaned.endsWith("”") ? "" : "”";
+      return `${left}${esc(cleaned)}${right}`;
+    }
+
+    function citations(mentions, heading = "Passages") {
+      const quotes = [];
+      for (const [book, entries] of Map.groupBy(mentions, m => m.book)) {
+        const title = esc(bookTitle(book));
+        for (const [chapter, items] of Map.groupBy(entries, m => m.chapter)) {
+          const excerpts = new Set(items.map(m => cleanQuote(m.quote)).filter(Boolean));
+          if (!excerpts.size) continue;
+          const text = [...excerpts].map(q => formatExcerpt(q)).join("<br>");
+          quotes.push(`<div class="quote">
+            ${text}
+            <div class="quote-meta"><cite>${title}</cite>, Chapter ${esc(chapter)}</div>
+          </div>`);
+        }
+      }
+      return quotes.length ? `<h3>${esc(heading)} (${quotes.length})</h3>${quotes.join("")}` : "";
+    }
+
+    function showDrawer(title, html) {
+      document.getElementById("drawerTitle").textContent = title;
+      drawerBody.innerHTML = html;
+      drawerBody.scrollTop = 0;
+      drawer.classList.add("open");
+    }
+
+    document.getElementById("about").addEventListener("click", () => {
+      selectedNodeId = null;
+      showDrawer("About Parkerland", aboutHTML);
+      updateUrlHash("about");
+      document.getElementById("closeDrawer").focus();
+      requestDraw();
+    });
+
+    function kindLabel(kind) {
+      if (kind.endsWith("_sea")) return "Sea";
+      if (kind === "mountain") return "Mountains";
+      if (kind === "plain_or_desert") return "Region";
+      return kind[0].toUpperCase() + kind.slice(1);
+    }
+
+    function capitalize(text) {
+      return text ? text[0].toUpperCase() + text.slice(1) : "";
+    }
+
+    function connectionLabel(edge, outgoing, current, other) {
+      const bearings = ["N", "NE", "E", "SE", "S", "SW", "W", "NW"];
+      const names = ["North", "Northeast", "East", "Southeast", "South", "Southwest", "West", "Northwest"];
+      const index = bearings.indexOf(edge.direction);
+      const bearing = index < 0 ? "" : names[(index + (outgoing ? 0 : 4)) % 8];
+      const prep = node => node.terrain === "island" ? "On" : "In";
+      const relation = {
+        in_region: outgoing ? `${prep(other)} ${other.name}` : `${prep(current)} ${current.name}`,
+        island_in: outgoing
+          ? (other.terrain === "water" ? `Island in ${other.name}` : `Off the coast of ${other.name}`)
+          : (current.terrain === "water" ? "Island" : "Offshore island"),
+        on_coast_of: outgoing
+          ? (other.kind === "lake" ? `On the shore of ${other.name}` : `On the coast of ${other.name}`)
+          : "On this coast",
+        on_river: outgoing ? `On the ${other.name}` : "Along this river",
+        across_water: "Across water",
+        strait_between: "Connected by straits",
+        borders: "Shared border",
+        near: "Nearby",
+        distance: edge.distance_raw ? "" : "Distance",
+        direction: "Direction",
+      }[edge.relation_type] ?? "Connection";
+      const sea = atlas.nodes[edge.via_water];
+      const via = sea ? `via ${sea.name}` : "";
+      if (edge.to_border) {
+        const reference = outgoing ? "To its border" : "From its border";
+        return capitalize([reference, edge.distance_raw].filter(Boolean).join(" · "));
+      }
+      const primary = bearing ? `${bearing} of here` : relation;
+      return capitalize([primary, via, edge.distance_raw].filter(Boolean).join(" · "));
+    }
+
+    function connections(n, edges, mentions) {
+      const otherId = e => e.source === n.id ? e.target : e.source;
+      const usedPassages = [];
+      const groups = [];
+      for (const [id, links] of Map.groupBy(edges, otherId)) {
+        const otherNode = atlas.nodes[id];
+        const hasDirect = links.some(e => !e.derived);
+        const filtered = hasDirect ? links.filter(e => !e.derived) : links;
+        const byPassage = new Map();
+        for (const e of filtered) {
+          const clue = connectionLabel(e, e.source === n.id, n, otherNode);
+          let quote = cleanQuote(e.quote);
+          // Prefer a slightly fuller mention quote from the same chapter if it encloses this edge quote.
+          const richer = mentions.find(m =>
+            m.book === e.book && m.chapter === e.chapter && quotesOverlap(cleanQuote(m.quote), quote)
+            && cleanQuote(m.quote).length > quote.length
+          );
+          if (richer) quote = cleanQuote(richer.quote);
+          const key = `${e.book}|${e.chapter}|${quote}`;
+          if (!byPassage.has(key)) {
+            byPassage.set(key, {
+              book: e.book, chapter: e.chapter, quote,
+              clues: new Set(), inferred: Boolean(e.derived || e.contextual),
+              conflict: Boolean(e.conflict),
+            });
+          }
+          const entry = byPassage.get(key);
+          if (clue) entry.clues.add(clue);
+          if (!e.derived && !e.contextual) entry.inferred = false;
+          if (!e.conflict) entry.conflict = false;
+        }
+        const byClue = new Map();
+        for (const item of byPassage.values()) {
+          if (item.quote) usedPassages.push({ book: item.book, chapter: item.chapter, quote: item.quote });
+          const clueText = [...item.clues].join(" · ");
+          const clueKey = `${clueText}|${item.conflict ? "1" : "0"}`;
+          if (!byClue.has(clueKey)) byClue.set(clueKey, { clueText, conflict: item.conflict, items: [] });
+          byClue.get(clueKey).items.push(item);
+        }
+        const entries = [];
+        for (const { clueText, conflict, items } of byClue.values()) {
+          const passages = items.map(item => {
+            const source = `<cite>${esc(bookTitle(item.book))}</cite>, Chapter ${esc(item.chapter)}`;
+            const meta = item.inferred ? `Inferred from ${source}` : source;
+            return item.quote
+              ? `<div class="quote">${formatExcerpt(item.quote)}<div class="quote-meta">${meta}</div></div>`
+              : `<div class="quote-meta">${meta}</div>`;
+          }).join("");
+          const tag = conflict ? `<span class="conflict-tag">Not used on map</span>` : "";
+          entries.push(`<div class="rel-entry">
+            ${clueText || tag ? `<div class="rel-clue">${esc(clueText)}${tag}</div>` : ""}
+            ${passages}
+          </div>`);
+        }
+        groups.push(`<div class="rel-group">
+          <button class="rel-link" data-place="${esc(id)}">${esc(otherNode.name)} <span aria-hidden="true">&rarr;</span></button>
+          ${entries.join("")}
+        </div>`);
+      }
+      return { html: groups.join(""), usedPassages };
+    }
+
+    function openNodeDrawer(n) {
+      const series = seriesFilter.value;
+      const matches = item => !series || item.series === series;
+      const mentions = n.mentions.filter(matches);
+      const allRels = atlas.edges.filter(e => e.source === n.id || e.target === n.id);
+      const rels = allRels.filter(matches);
+      const hiddenMentions = n.mentions.length - mentions.length;
+      const hiddenRels = allRels.length - rels.length;
+      const otherSeries = n.series.filter(s => s !== series);
+      let filterBanner = "";
+      if (series && (hiddenMentions > 0 || hiddenRels > 0)) {
+        const parts = [];
+        if (hiddenMentions > 0) parts.push(`${hiddenMentions} more mention${hiddenMentions === 1 ? "" : "s"}`);
+        if (hiddenRels > 0) parts.push(`${hiddenRels} clue${hiddenRels === 1 ? "" : "s"}`);
+        const where = otherSeries.length ? ` in ${otherSeries.join(", ")}` : "";
+        filterBanner = `<div class="filter-note">Filtered to ${esc(series)} (${esc(parts.join(" and "))}${esc(where)}). <button type="button" data-reset-series="1">Show all series</button></div>`;
+      }
+      const aliases = n.aliases.filter(a => a.toLowerCase() !== n.name.toLowerCase()).slice(0, 6);
+      const count = `${mentions.length} mention${mentions.length === 1 ? "" : "s"}`;
+      const details = [kindLabel(n.kind), count, series || n.series.join(", ")].map(esc).join(" · ");
+      const confClass = `conf-${String(n.confidence || "low").toLowerCase()}`;
+      const { html: relHtml, usedPassages } = connections(n, rels, mentions);
+      const extraMentions = mentions.filter(m => {
+        const q = cleanQuote(m.quote);
+        return !usedPassages.some(u => u.book === m.book && u.chapter === m.chapter && quotesOverlap(u.quote, q));
+      });
+      showDrawer(n.name, `
+        <div class="stats-row">${details}</div>
+        <div class="conf-row">
+          <span class="conf-pill ${esc(confClass)}">${esc(n.confidence)}</span>
+          <span class="quote-meta">${esc(n.location_note)}</span>
+        </div>
+        ${n.summary ? `<p>${esc(n.summary)}</p>` : ""}
+        ${filterBanner}
+        ${n.conflict_note ? `<div class="conflict-box"><div class="conflict-title">Conflicting clues</div><p>${esc(n.conflict_note)}</p></div>` : ""}
+        ${aliases.length ? `<div class="aliases-row">Also called ${aliases.map(esc).join(", ")}</div>` : ""}
+        ${relHtml ? `<h3>Nearby places &amp; passages</h3>${relHtml}` : ""}
+        ${citations(extraMentions, relHtml ? "Other passages" : "Passages")}
+      `);
+    }
+
+    function panToPlace(id) {
+      const [x, y] = atlas.coords[id];
+      const rect = frame.getBoundingClientRect();
+      scale = Math.max(scale, 1.1);
+      tx = rect.width / 2 - x * scale;
+      ty = rect.height / 2 - y * scale;
+    }
+
+    function updateUrlHash(hash) {
+      const next = hash ? `#${hash}` : "";
+      if (location.hash === next) return;
+      try {
+        history.replaceState(null, "", next || location.pathname + location.search);
+      } catch (_) {}
+    }
+
+    function selectPlace(id, { pan = false, updateHash = true } = {}) {
+      selectedNodeId = id;
+      if (pan) panToPlace(id);
+      if (id) openNodeDrawer(atlas.nodes[id]);
+      else drawer.classList.remove("open");
+      if (updateHash) updateUrlHash(id?.replaceAll(" ", "-"));
+      requestDraw();
+    }
+
+    function applyHash() {
+      const id = decodeURIComponent(location.hash.slice(1)).trim().toLowerCase().replaceAll("-", " ");
+      if (id === "about") {
+        selectedNodeId = null;
+        showDrawer("About Parkerland", aboutHTML);
+        requestDraw();
+      } else if (atlas && Object.hasOwn(atlas.nodes, id)) {
+        selectPlace(id, { pan: true, updateHash: false });
+      }
+    }
+
+    drawerBody.addEventListener("click", event => {
+      if (event.target.closest("[data-reset-series]")) {
+        seriesFilter.value = "";
+        filterPlaces();
+        if (selectedNodeId) openNodeDrawer(atlas.nodes[selectedNodeId]);
+        return;
+      }
+      const id = event.target.closest("[data-place]")?.dataset.place;
+      if (id) selectPlace(id, { pan: true });
+    });
+
+    frame.addEventListener("mousedown", ({ clientX: x, clientY: y }) => {
+      drag = { x, y, offsetX: x - tx, offsetY: y - ty, moved: false };
+    });
+    window.addEventListener("mousemove", ({ clientX: x, clientY: y }) => {
+      if (drag) {
+        const dx = x - drag.x, dy = y - drag.y;
+        if (!drag.moved && Math.hypot(dx, dy) <= 4) return;
+        drag.moved = true;
+        tx = x - drag.offsetX;
+        ty = y - drag.offsetY;
+      } else {
+        const hit = pickNode(x, y);
+        if (hit === hoveredNodeId) return;
+        hoveredNodeId = hit;
+        frame.style.cursor = hit ? "pointer" : "grab";
+      }
+      requestDraw();
+    });
+    window.addEventListener("mouseup", e => {
+      if (drag && !drag.moved) selectPlace(pickNode(e.clientX, e.clientY));
+      drag = null;
+    });
+    frame.addEventListener("wheel", (e) => {
+      e.preventDefault();
+      const rect = canvas.getBoundingClientRect();
+      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
+      const factor = Math.exp(-e.deltaY * 0.0018);
+      const newScale = Math.max(0.25, Math.min(6, scale * factor));
+      tx = mx - (mx - tx) * (newScale / scale);
+      ty = my - (my - ty) * (newScale / scale);
+      scale = newScale;
+      requestDraw();
+    }, { passive: false });
+
+    document.getElementById("closeDrawer").addEventListener("click", () => selectPlace(null));
+    search.addEventListener("input", filterPlaces);
+    seriesFilter.addEventListener("change", () => {
+      filterPlaces();
+      const node = atlas.nodes[selectedNodeId];
+      const series = seriesFilter.value;
+      selectPlace(node && (!series || node.series.includes(series)) ? node.id : null);
+    });
+    window.addEventListener("resize", resizeCanvas);
+    window.addEventListener("hashchange", applyHash);
+
+    if (location.search.includes("og=1")) {
+      document.body.classList.add("og-mode");
+    }
+
+    if (atlas) {
+      for (const name of atlas.series) seriesFilter.add(new Option(name, name));
+      filterPlaces();
+      resizeCanvas();
+      fitMap();
+      applyHash();
+    } else {
+      const error = document.getElementById("error");
+      error.textContent = "Map data missing. Keep atlas.js beside index.html.";
+      error.hidden = false;
+    }
+  </script>
+</body>
+</html>

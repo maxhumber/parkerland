@@ -1,0 +1,15 @@
+# Copyrighted source books & raw extracted text
+books/
+epubs/
+chapters/
+extracted/
+
+# Python / uv
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# OS / editors
+.DS_Store
+.env

@@ -1,0 +1,11 @@
+[project]
+name = "parkerland"
+version = "0.1.0"
+description = "Extract places, distances, and spatial graphs from K.J. Parker books"
+requires-python = ">=3.11"
+dependencies = [
+    "beautifulsoup4>=4.12",
+    "ebooklib>=0.18",
+    "lxml>=5.0",
+    "mobi>=0.3.3",
+]

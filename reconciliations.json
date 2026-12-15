@@ -1,0 +1,60 @@
+{
+  "notes": {
+    "aelia": "Most passages place Aelia on the southern shore of the Middle Sea and west of the Friendly Sea, though Saevus Corax Captures the Castle (Ch. 11) wedges Chastel between Aelia, Antecyrene, and the Sashan Empire. The map follows the southern/western Middle Sea placement.",
+    "ancola": "Saevus Corax Gets Away With Murder (Ch. 3) places Ancola at the top end of the Friendly Sea, while Sister Svangerd and the Not Quite Dead (Ch. 2) treats it as a one-day coaching stop between Dui Chirra and Tin Chirra above Metousa Bay. The map follows the Friendly Sea placement.",
+    "angkola": "Sister Svangerd and the Devil You Know establishes Angkola as an island across straits (Ch. 3–4), though Gisli mentions “walking home from Angkola” a chapter later (Ch. 5). The map keeps Angkola as an island.",
+    "auxentia city": "Most passages put Auxentia City on the Friendly Sea, though Saevus Corax Gets Away With Murder (Ch. 8) describes Beloisa and Boc Bohec as a short dash across the Middle Sea from Auxentia. The map keeps Auxentia on the Friendly Sea, near the straits to the Middle Sea.",
+    "beloisa": "Most passages place Beloisa on the Friendly Sea, while Saevus Corax Gets Away With Murder (Ch. 8) puts it across the Middle Sea from Auxentia. The map follows the Friendly Sea placement.",
+    "blemya": "Blemya lies far to the south across the Blemyan Gulf and open sea, though Sister Svangerd and the Devil You Know (Ch. 1) puts northern Blemmya’s slave markets along the Middle Sea. The map follows the southern placement.",
+    "boc bohec": "Saevus Corax Gets Away With Murder places Boc Bohec at the southern end of the Friendly Sea’s west coast (Ch. 2), then across the Middle Sea from Auxentia (Ch. 8). The map follows the Friendly Sea placement.",
+    "choris": "Sister Svangerd and the Not Quite Dead calls Choris 2,500 miles from the Mesoge “with both the Bitter Sea and the Friendly Sea in the way” (Ch. 4), yet Ch. 3 proposes walking north from Choris to Olbia and Permia, and Saevus Corax Gets Away With Murder (Ch. 8, 10) places Choris downhill from the Ostar.",
+    "dui chirra": "Saevus Corax Deals With the Dead (Ch. 5) establishes Dui Chirra as the walled capital on the island of Sirupat, whereas Sister Svangerd and the Not Quite Dead (Ch. 2) treats it as an overland horse-changing stop on the way to Ancola and Tin Chirra. The map keeps Dui Chirra on Sirupat.",
+    "essecuivo": "Timeline clash: Saevus Corax Gets Away With Murder (Ch. 4) treats Essecuivo as already discovered by Aeneas Peregrinus of Beloisa, while Sister Svangerd and the Devil You Know (Ch. 3)—set centuries later—prophesies its future discovery from Angkola, before Sister Svangerd and the Chosen One (Ch. 9) treats it as common knowledge.",
+    "friendly sea": "Several ports (Beloisa, Boc Bohec, Auxentia City) are placed on the Friendly Sea in most chapters and on the Middle Sea in Saevus Corax Gets Away With Murder (Ch. 8). The map places the two seas adjacent via straits to minimize the clash.",
+    "hrafnsvik": "Sister Svangerd and the Not Quite Dead (Ch. 4) puts Hrafnsvik roughly 600 miles from the Mesoge border, whereas Sister Svangerd and the Chosen One (Ch. 5–6) places it inside the northern Mesoge with a full family history there. The map follows the fuller Chosen One placement.",
+    "lax": "Sister Svangerd and the Chosen One (Ch. 1) places a Mesoge birthplace on the Lax river, but two chapters later (Ch. 3) Gisli says the Lox and the Lin are the only two real rivers in the Mesoge.",
+    "lox": "In Sister Svangerd and the Chosen One (Ch. 3), Gisli says the Lox meets the sea at Loxmouth, then later in the same chapter points to Ellacombe as where the Lox meets the sea.",
+    "mesembrotia": "A Practical Guide to Conquering the World (Ch. 16) places Mesembrotia deep inland along the Siaxar River, while Saevus Corax Deals With the Dead (Ch. 2, 11) places it on the northern coast, three miles from Ogyge and roughly a hundred miles by sea from Beloisa. The map follows the Corax coastal placement.",
+    "middle sea": "Saevus Corax Gets Away With Murder (Ch. 8) puts Beloisa, Boc Bohec, and Auxentia across the Middle Sea, contradicting Friendly Sea passages elsewhere, and Sister Svangerd and the Devil You Know (Ch. 1) puts northern Blemmya on its shores.",
+    "ogyge": "In Saevus Corax Captures the Castle, the monastery on Ogyge is called the Silver Apple in Ch. 6 (matching Deals With the Dead) and the Silver Rose in Ch. 11. Its coast opposite Mesembrotia also conflicts with Mesembrotia’s inland Siaxar placement in A Practical Guide to Conquering the World.",
+    "olbia": "A Practical Guide to Conquering the World (Ch. 16) puts Olbia near the mouth of the Siaxar, while Corax and Loyal Opposition put it at the mouth of the Ostar. Saevus Corax Gets Away With Murder (Ch. 8) also mentions shipping logs “upstream to the shipyards at Olbia,” even though Olbia sits at the coastal delta.",
+    "ostar": "Both the Ostar (Corax / Loyal Opposition) and the Siaxar (Siege) are described as the world’s longest river flowing south into the Friendly Sea at Olbia. Sister Svangerd and the Not Quite Dead (Ch. 3) also mentions “Ostar” as a distant land of one-footed men.",
+    "siaxar": "A Practical Guide to Conquering the World (Ch. 16) calls the Siaxar the world’s longest river, flowing south into the Friendly Sea near Olbia—the exact role played by the Ostar in the Corax and Loyal Opposition trilogies.",
+    "spendone forest": "Sixteen Ways to Defend a Walled City calls Spendone Forest “practically the suburbs” of the City (Ch. 5), while Ch. 34 refers to “the Marshal’s court at Spendone, way down south on the border.” The map places Spendone Forest near the City.",
+    "tin chirra": "Recycled name: A Practical Guide to Conquering the World (Ch. 4) places an Echmen provincial governor’s treasury at Tin Chirra, while Sister Svangerd and the Not Quite Dead (Ch. 2) places an inn at Tin Chirra a day’s ride from Dui Chirra and Ancola, uphill from Metousa Bay. The map follows the Echmen placement."
+  },
+  "ignored_edges": [
+    {
+      "source": "mesembrotia",
+      "target": "siaxar",
+      "relation_type": "on_river",
+      "book": "a-practical-guide-to-conquering-the-world",
+      "chapter": 16,
+      "reason": "Conflicts with Mesembrotia’s coastal placement opposite Ogyge in Saevus Corax Deals With the Dead."
+    },
+    {
+      "source": "hrafnsvik",
+      "target": "mesoge",
+      "relation_type": "distance",
+      "book": "sister-svangerd-and-the-not-quite-dead",
+      "chapter": 4,
+      "reason": "Conflicts with Hrafnsvik being inside the northern Mesoge in Sister Svangerd and the Chosen One."
+    },
+    {
+      "source": "blemya",
+      "target": "middle sea",
+      "relation_type": "on_coast_of",
+      "book": "sister-svangerd-and-the-devil-you-know",
+      "chapter": 1,
+      "reason": "Conflicts with Blemya’s southern placement beyond the Blemyan Gulf."
+    },
+    {
+      "source": "choris",
+      "target": "ostar",
+      "relation_type": "on_river",
+      "book": "saevus-corax-gets-away-with-murder",
+      "chapter": 10,
+      "reason": "Ch. 8 explains Choris lies south and downhill from the Ostar across the Myr valley, not on its banks."
+    }
+  ]
+}
