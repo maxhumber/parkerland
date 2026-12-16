@@ -3,6 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="theme-color" content="#bfd2d6" />
   <title>Parkerland | Map of K. J. Parker’s World</title>
   <meta name="description" content="Explore K. J. Parker’s Siege, Corax, and Loyal Opposition trilogies on an unofficial map. Select a place to read the passages that put it there." />
   <link rel="canonical" href="https://maxhumber.github.io/parkerland/" />
@@ -34,12 +35,17 @@
       --pill: #ecece6;
       --sea: #bfd2d6;
       --radius: 8px;
+      --pad: 16px;
+      --top: calc(var(--pad) + env(safe-area-inset-top));
+      --bottom: calc(var(--pad) + env(safe-area-inset-bottom));
+      --left: calc(var(--pad) + env(safe-area-inset-left));
+      --right: calc(var(--pad) + env(safe-area-inset-right));
     }
     * { box-sizing: border-box; }
-    html, body { height: 100%; height: 100dvh; overflow: hidden; overscroll-behavior: none; }
-    body { margin: 0; color: var(--ink); font: var(--text-sm)/1.5 var(--font-sans); -webkit-text-size-adjust: 100%; }
-    main, #map-frame { position: absolute; inset: 0; overflow: hidden; }
-    #map-frame { background: var(--sea); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
+    html, body { margin: 0; width: 100%; height: 100%; background: var(--sea); overflow: hidden; overscroll-behavior: none; }
+    body { color: var(--ink); font: var(--text-sm)/1.5 var(--font-sans); -webkit-text-size-adjust: 100%; }
+    main { position: fixed; inset: 0; overflow: hidden; }
+    #map-frame { position: absolute; inset: 0; background: var(--sea); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
     #map-frame:active { cursor: grabbing; }
     canvas { display: block; width: 100%; height: 100%; touch-action: none; }
     header, #drawer, #about, #zoom-controls, #search-results {
@@ -48,10 +54,11 @@
       border-radius: var(--radius);
       box-shadow: 0 2px 12px rgba(36, 41, 37, 0.09);
     }
-    #about { bottom: calc(16px + env(safe-area-inset-bottom)); left: calc(16px + env(safe-area-inset-left)); padding: 8px 12px; z-index: 2; }
+    header, #about, #zoom-controls { touch-action: manipulation; }
+    #about { bottom: var(--bottom); left: var(--left); padding: 8px 12px; z-index: 2; }
     #zoom-controls {
-      bottom: calc(16px + env(safe-area-inset-bottom));
-      right: calc(16px + env(safe-area-inset-right));
+      bottom: var(--bottom);
+      right: var(--right);
       z-index: 2;
       display: flex;
       flex-direction: column;
@@ -71,8 +78,8 @@
     #zoom-controls button:hover { background: var(--surface-subtle); text-decoration: none; }
     #search-results {
       display: none;
-      top: 58px;
-      left: 16px;
+      top: calc(var(--top) + 42px);
+      left: var(--left);
       width: 280px;
       max-height: 260px;
       overflow-y: auto;
@@ -109,8 +116,8 @@
     .conf-pill.conf-low { background: #ecece6; color: #4e544e; }
     .aliases-row { margin: 6px 0 10px; }
     header {
-      top: calc(16px + env(safe-area-inset-top));
-      left: calc(16px + env(safe-area-inset-left));
+      top: var(--top);
+      left: var(--left);
       z-index: 3;
       display: flex;
       align-items: center;
@@ -145,8 +152,8 @@
     button:hover { text-decoration: underline; }
     input[type="search"] { width: 140px; }
     #drawer {
-      inset: calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) auto auto;
-      max-height: calc(100% - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
+      inset: var(--top) var(--right) auto auto;
+      max-height: calc(100% - var(--top) - var(--bottom));
       overflow: hidden;
       z-index: 4;
       width: 360px;
@@ -176,18 +183,11 @@
     .filter-note button { padding: 0; color: var(--accent); font-weight: 600; }
     #error { position: absolute; top: 45%; width: 100%; text-align: center; }
     @media (max-width: 940px) {
-      #drawer { top: calc(74px + env(safe-area-inset-top)); max-height: calc(100% - 90px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
+      #drawer { top: calc(var(--top) + 58px); max-height: calc(100% - var(--top) - var(--bottom) - 58px); }
     }
     @media (max-width: 560px) {
-      header {
-        top: calc(10px + env(safe-area-inset-top));
-        left: calc(10px + env(safe-area-inset-left));
-        right: calc(10px + env(safe-area-inset-right));
-        display: grid;
-        grid-template-columns: 1fr auto;
-        gap: 6px 10px;
-        padding: 8px 12px;
-      }
+      :root { --pad: 10px; }
+      header { right: var(--right); display: grid; grid-template-columns: 1fr auto; gap: 6px 10px; padding: 8px 12px; }
       header h1 { border-right: 0; padding-right: 0; font-size: 17px; }
       #seriesFilter { justify-self: end; font-size: 14px; padding: 2px 0; color: var(--muted); }
       input[type="search"] {
@@ -200,30 +200,10 @@
         border: 1px solid var(--border);
         border-radius: 6px;
       }
-      #search-results {
-        top: calc(92px + env(safe-area-inset-top));
-        left: calc(10px + env(safe-area-inset-left));
-        right: calc(10px + env(safe-area-inset-right));
-        width: auto;
-        max-height: 45dvh;
-      }
-      #about {
-        bottom: calc(12px + env(safe-area-inset-bottom));
-        left: calc(12px + env(safe-area-inset-left));
-        padding: 9px 14px;
-      }
-      #zoom-controls {
-        bottom: calc(12px + env(safe-area-inset-bottom));
-        right: calc(12px + env(safe-area-inset-right));
-      }
+      #search-results { top: calc(var(--top) + 84px); right: var(--right); width: auto; max-height: 45%; }
+      #about { padding: 9px 14px; }
       #zoom-controls button { width: 42px; height: 42px; font-size: 18px; }
-      #drawer {
-        inset: auto 0 0 0;
-        width: auto;
-        max-height: 58dvh;
-        border-radius: 14px 14px 0 0;
-        box-shadow: 0 -6px 28px rgba(36, 41, 37, 0.16);
-      }
+      #drawer { inset: auto 0 0 0; width: auto; max-height: 60%; border-radius: 14px 14px 0 0; box-shadow: 0 -6px 28px rgba(36, 41, 37, 0.16); }
       .drawer-head { padding: 12px 16px 8px; border-bottom: 1px solid var(--border); }
       .drawer-body { padding: 10px 16px calc(24px + env(safe-area-inset-bottom)); }
       .close-btn { width: 40px; height: 40px; font-size: 24px; }
@@ -237,12 +217,6 @@
   </noscript>
 </head>
 <body>
-  <header aria-label="Map controls">
-    <h1>Parkerland</h1>
-    <select id="seriesFilter" aria-label="Series"><option value="">All series</option></select>
-    <input id="search" type="search" placeholder="Find a place" aria-label="Find a place" autocomplete="off" />
-  </header>
-  <div id="search-results" role="listbox" aria-label="Matching places"></div>
   <main>
     <div id="map-frame">
       <canvas id="atlas" aria-label="Map of Parkerland">
@@ -250,6 +224,13 @@
       </canvas>
       <p id="error" role="alert" hidden></p>
     </div>
+
+    <header aria-label="Map controls">
+      <h1>Parkerland</h1>
+      <select id="seriesFilter" aria-label="Series"><option value="">All series</option></select>
+      <input id="search" type="search" placeholder="Find a place" aria-label="Find a place" autocomplete="off" />
+    </header>
+    <div id="search-results" role="listbox" aria-label="Matching places"></div>
 
     <div id="og-badge" aria-hidden="true">
       <div class="og-title">Parkerland</div>
@@ -418,9 +399,8 @@
       const rect = frame.getBoundingClientRect();
       const fill = og ? 0.94 : (isMobile() ? 0.92 : 0.88);
       if (isMobile() && !og) {
-        // On narrow portrait phones, zoom into the main landmass comfortably so labels are readable.
-        scale = Math.max((rect.width * fill) / bw, (rect.height * 0.56) / bh);
-        tx = rect.width / 2 - (bx + bw * 0.62) * scale;
+        scale = Math.max((rect.width * fill) / bw, (rect.height * 0.54) / bh);
+        tx = rect.width / 2 - (bx + bw * 0.56) * scale;
         ty = rect.height * 0.54 - (by + bh / 2) * scale;
       } else {
         scale = Math.min((rect.width * fill) / bw, (rect.height * fill) / bh);
