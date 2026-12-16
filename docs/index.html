@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>Parkerland | Map of K. J. Parker’s World</title>
   <meta name="description" content="Explore K. J. Parker’s Siege, Corax, and Loyal Opposition trilogies on an unofficial map. Select a place to read the passages that put it there." />
   <link rel="canonical" href="https://maxhumber.github.io/parkerland/" />
@@ -36,13 +36,61 @@
       --radius: 8px;
     }
     * { box-sizing: border-box; }
-    body { margin: 0; color: var(--ink); font: var(--text-sm)/1.5 var(--font-sans); }
+    html, body { height: 100%; height: 100dvh; overflow: hidden; overscroll-behavior: none; }
+    body { margin: 0; color: var(--ink); font: var(--text-sm)/1.5 var(--font-sans); -webkit-text-size-adjust: 100%; }
     main, #map-frame { position: absolute; inset: 0; overflow: hidden; }
-    #map-frame { background: var(--sea); cursor: grab; }
+    #map-frame { background: var(--sea); cursor: grab; touch-action: none; user-select: none; -webkit-user-select: none; }
     #map-frame:active { cursor: grabbing; }
-    canvas { display: block; width: 100%; height: 100%; }
-    header, #drawer, #about { position: absolute; background: var(--surface); border-radius: var(--radius); }
-    #about { bottom: 16px; left: 16px; padding: 8px 12px; }
+    canvas { display: block; width: 100%; height: 100%; touch-action: none; }
+    header, #drawer, #about, #zoom-controls, #search-results {
+      position: absolute;
+      background: var(--surface);
+      border-radius: var(--radius);
+      box-shadow: 0 2px 12px rgba(36, 41, 37, 0.09);
+    }
+    #about { bottom: calc(16px + env(safe-area-inset-bottom)); left: calc(16px + env(safe-area-inset-left)); padding: 8px 12px; z-index: 2; }
+    #zoom-controls {
+      bottom: calc(16px + env(safe-area-inset-bottom));
+      right: calc(16px + env(safe-area-inset-right));
+      z-index: 2;
+      display: flex;
+      flex-direction: column;
+      overflow: hidden;
+    }
+    #zoom-controls button {
+      width: 36px;
+      height: 36px;
+      padding: 0;
+      display: grid;
+      place-items: center;
+      font-size: 16px;
+      line-height: 1;
+      border-bottom: 1px solid var(--border);
+    }
+    #zoom-controls button:last-child { border-bottom: 0; font-size: 14px; }
+    #zoom-controls button:hover { background: var(--surface-subtle); text-decoration: none; }
+    #search-results {
+      display: none;
+      top: 58px;
+      left: 16px;
+      width: 280px;
+      max-height: 260px;
+      overflow-y: auto;
+      z-index: 3;
+      padding: 4px 0;
+    }
+    #search-results.open { display: block; }
+    #search-results button {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 8px;
+      width: 100%;
+      padding: 8px 12px;
+      text-align: left;
+    }
+    #search-results button:hover { background: var(--surface-subtle); text-decoration: none; }
+    #search-results .sr-kind { color: var(--muted); font-size: var(--text-xs); flex-shrink: 0; }
     .drawer-body a { color: var(--accent); }
     .drawer-body p { margin: 10px 0; }
     .drawer-body hr { border: 0; border-top: 1px solid var(--border); margin: 16px 0; }
@@ -61,9 +109,9 @@
     .conf-pill.conf-low { background: #ecece6; color: #4e544e; }
     .aliases-row { margin: 6px 0 10px; }
     header {
-      top: 16px;
-      left: 16px;
-      z-index: 1;
+      top: calc(16px + env(safe-area-inset-top));
+      left: calc(16px + env(safe-area-inset-left));
+      z-index: 3;
       display: flex;
       align-items: center;
       gap: 12px;
@@ -89,7 +137,7 @@
     }
     #og-badge .og-title { font: var(--text-xl)/1.15 var(--font-serif); margin: 0; }
     #og-badge .og-sub { font: var(--text-sm)/1.4 var(--font-sans); color: var(--muted); margin: 4px 0 0; }
-    body.og-mode header, body.og-mode #about, body.og-mode #drawer { display: none !important; }
+    body.og-mode header, body.og-mode #about, body.og-mode #drawer, body.og-mode #zoom-controls, body.og-mode #search-results { display: none !important; }
     body.og-mode #og-badge { display: block; }
     input, select, button { font: inherit; color: inherit; }
     select, button, input[type="search"] { background: none; border: 0; padding: 5px 0; }
@@ -97,10 +145,10 @@
     button:hover { text-decoration: underline; }
     input[type="search"] { width: 140px; }
     #drawer {
-      inset: 16px 16px auto auto;
-      max-height: calc(100% - 32px);
+      inset: calc(16px + env(safe-area-inset-top)) calc(16px + env(safe-area-inset-right)) auto auto;
+      max-height: calc(100% - 32px - env(safe-area-inset-top) - env(safe-area-inset-bottom));
       overflow: hidden;
-      z-index: 2;
+      z-index: 4;
       width: 360px;
       display: none;
       flex-direction: column;
@@ -109,8 +157,8 @@
     .drawer-head { display: flex; align-items: center; justify-content: space-between; padding: 12px 20px; flex-shrink: 0; }
     h2 { margin: 0; font: var(--text-lg)/1.2 var(--font-serif); }
     h3 { margin: 20px 0 6px; font: var(--text-md)/1.3 var(--font-serif); }
-    .close-btn { font-size: var(--text-lg); width: 32px; }
-    .drawer-body { padding: 0 20px 24px; overflow-y: auto; }
+    .close-btn { font-size: var(--text-lg); width: 36px; height: 36px; display: grid; place-items: center; padding: 0; }
+    .drawer-body { padding: 0 20px 24px; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; }
     .quote { margin: 12px 0 0; font: var(--text-sm)/1.55 var(--font-serif); }
     .quote-meta { margin-top: 3px; }
     .rel-group { padding: 12px 0; border-bottom: 1px solid var(--border); }
@@ -128,14 +176,57 @@
     .filter-note button { padding: 0; color: var(--accent); font-weight: 600; }
     #error { position: absolute; top: 45%; width: 100%; text-align: center; }
     @media (max-width: 940px) {
-      #drawer { top: 74px; max-height: calc(100% - 90px); }
+      #drawer { top: calc(74px + env(safe-area-inset-top)); max-height: calc(100% - 90px - env(safe-area-inset-top) - env(safe-area-inset-bottom)); }
     }
     @media (max-width: 560px) {
-      #about { bottom: 10px; left: 10px; }
-      #drawer { inset: auto 10px 10px; width: auto; max-height: min(55%, 100% - 110px); }
-      header { inset: 10px 10px auto; display: grid; grid-template-columns: auto 1fr auto; gap: 4px 10px; }
-      header h1 { padding-right: 8px; }
-      input[type="search"] { width: 100%; min-width: 0; }
+      header {
+        top: calc(10px + env(safe-area-inset-top));
+        left: calc(10px + env(safe-area-inset-left));
+        right: calc(10px + env(safe-area-inset-right));
+        display: grid;
+        grid-template-columns: 1fr auto;
+        gap: 6px 10px;
+        padding: 8px 12px;
+      }
+      header h1 { border-right: 0; padding-right: 0; font-size: 17px; }
+      #seriesFilter { justify-self: end; font-size: 14px; padding: 2px 0; color: var(--muted); }
+      input[type="search"] {
+        grid-column: 1 / -1;
+        width: 100%;
+        min-width: 0;
+        font-size: 16px;
+        padding: 6px 10px;
+        background: var(--surface-subtle);
+        border: 1px solid var(--border);
+        border-radius: 6px;
+      }
+      #search-results {
+        top: calc(92px + env(safe-area-inset-top));
+        left: calc(10px + env(safe-area-inset-left));
+        right: calc(10px + env(safe-area-inset-right));
+        width: auto;
+        max-height: 45dvh;
+      }
+      #about {
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        left: calc(12px + env(safe-area-inset-left));
+        padding: 9px 14px;
+      }
+      #zoom-controls {
+        bottom: calc(12px + env(safe-area-inset-bottom));
+        right: calc(12px + env(safe-area-inset-right));
+      }
+      #zoom-controls button { width: 42px; height: 42px; font-size: 18px; }
+      #drawer {
+        inset: auto 0 0 0;
+        width: auto;
+        max-height: 58dvh;
+        border-radius: 14px 14px 0 0;
+        box-shadow: 0 -6px 28px rgba(36, 41, 37, 0.16);
+      }
+      .drawer-head { padding: 12px 16px 8px; border-bottom: 1px solid var(--border); }
+      .drawer-body { padding: 10px 16px calc(24px + env(safe-area-inset-bottom)); }
+      .close-btn { width: 40px; height: 40px; font-size: 24px; }
     }
   </style>
   <noscript>
@@ -148,9 +239,10 @@
 <body>
   <header aria-label="Map controls">
     <h1>Parkerland</h1>
-    <input id="search" type="search" placeholder="Find a place" aria-label="Find a place" />
     <select id="seriesFilter" aria-label="Series"><option value="">All series</option></select>
+    <input id="search" type="search" placeholder="Find a place" aria-label="Find a place" autocomplete="off" />
   </header>
+  <div id="search-results" role="listbox" aria-label="Matching places"></div>
   <main>
     <div id="map-frame">
       <canvas id="atlas" aria-label="Map of Parkerland">
@@ -165,6 +257,11 @@
     </div>
 
     <button id="about" aria-controls="drawer">About</button>
+    <div id="zoom-controls" aria-label="Zoom controls">
+      <button type="button" id="zoomIn" title="Zoom in" aria-label="Zoom in">+</button>
+      <button type="button" id="zoomOut" title="Zoom out" aria-label="Zoom out">&minus;</button>
+      <button type="button" id="zoomFit" title="Reset view" aria-label="Reset view">&#8982;</button>
+    </div>
     <aside id="drawer" aria-labelledby="drawerTitle">
       <div class="drawer-head">
         <h2 id="drawerTitle">About Parkerland</h2>
@@ -221,6 +318,7 @@
     const drawer = document.getElementById("drawer");
     const drawerBody = document.getElementById("drawerBody");
     const search = document.getElementById("search");
+    const searchResults = document.getElementById("search-results");
     const seriesFilter = document.getElementById("seriesFilter");
     let visibleNodes = [];
 
@@ -310,14 +408,35 @@
       return [minX, minY, maxX - minX, maxY - minY];
     }
 
+    function isMobile() {
+      return window.innerWidth <= 560;
+    }
+
     function fitMap() {
       const og = document.body.classList.contains("og-mode");
-      const [bx, by, bw, bh] = og ? landBounds() : atlas.bounds;
+      const [bx, by, bw, bh] = (og || isMobile()) ? landBounds() : atlas.bounds;
       const rect = frame.getBoundingClientRect();
-      const fill = og ? 0.94 : 0.88;
-      scale = Math.min((rect.width * fill) / bw, (rect.height * fill) / bh);
-      tx = rect.width / 2 - (bx + bw / 2) * scale + (og ? 36 : 0);
-      ty = rect.height / 2 - (by + bh / 2) * scale;
+      const fill = og ? 0.94 : (isMobile() ? 0.92 : 0.88);
+      if (isMobile() && !og) {
+        // On narrow portrait phones, zoom into the main landmass comfortably so labels are readable.
+        scale = Math.max((rect.width * fill) / bw, (rect.height * 0.56) / bh);
+        tx = rect.width / 2 - (bx + bw * 0.62) * scale;
+        ty = rect.height * 0.54 - (by + bh / 2) * scale;
+      } else {
+        scale = Math.min((rect.width * fill) / bw, (rect.height * fill) / bh);
+        tx = rect.width / 2 - (bx + bw / 2) * scale + (og ? 36 : 0);
+        ty = rect.height / 2 - (by + bh / 2) * scale;
+      }
+      requestDraw();
+    }
+
+    function zoomAt(factor, clientX, clientY) {
+      const rect = frame.getBoundingClientRect();
+      const mx = clientX - rect.left, my = clientY - rect.top;
+      const newScale = Math.max(0.25, Math.min(6, scale * factor));
+      tx = mx - (mx - tx) * (newScale / scale);
+      ty = my - (my - ty) * (newScale / scale);
+      scale = newScale;
       requestDraw();
     }
 
@@ -523,6 +642,28 @@
       }
     }
 
+    function renderSearchResults() {
+      const query = search.value.trim().toLowerCase();
+      if (!query) {
+        searchResults.classList.remove("open");
+        searchResults.innerHTML = "";
+        return;
+      }
+      const matches = visibleNodes.toSorted((a, b) => {
+        const aStarts = a.name.toLowerCase().startsWith(query) ? 1 : 0;
+        const bStarts = b.name.toLowerCase().startsWith(query) ? 1 : 0;
+        return bStarts - aStarts || b.mention_count - a.mention_count;
+      }).slice(0, 8);
+      if (!matches.length) {
+        searchResults.innerHTML = `<div style="padding:8px 12px;color:var(--muted);font-size:12px">No matching places</div>`;
+      } else {
+        searchResults.innerHTML = matches.map(n =>
+          `<button type="button" data-search-place="${esc(n.id)}"><span>${esc(n.name)}</span><span class="sr-kind">${esc(kindLabel(n.kind))}</span></button>`
+        ).join("");
+      }
+      searchResults.classList.add("open");
+    }
+
     function filterPlaces() {
       const query = search.value.trim().toLowerCase();
       const series = seriesFilter.value;
@@ -530,6 +671,7 @@
         if (series && !n.series.includes(series)) return false;
         return !query || [n.name, ...n.aliases, n.summary].join(" ").toLowerCase().includes(query);
       });
+      renderSearchResults();
       requestDraw();
     }
 
@@ -647,15 +789,15 @@
       });
     }
 
-    function pickNode(clientX, clientY) {
+    function pickNode(clientX, clientY, touchPad = 0) {
       const rect = canvas.getBoundingClientRect();
       const x = clientX - rect.left, y = clientY - rect.top;
       let best = null, bestD = Infinity;
       for (const t of hitTargets) {
         const box = t.label;
-        if (box && x >= box.x1 && x <= box.x2 && y >= box.y1 && y <= box.y2) return t.id;
+        if (box && x >= box.x1 - touchPad && x <= box.x2 + touchPad && y >= box.y1 - touchPad && y <= box.y2 + touchPad) return t.id;
         const d = Math.hypot(x - t.sx, y - t.sy);
-        if (d <= t.r && d < bestD) { best = t.id; bestD = d; }
+        if (d <= t.r + touchPad && d < bestD) { best = t.id; bestD = d; }
       }
       return best;
     }
@@ -869,9 +1011,10 @@
     function panToPlace(id) {
       const [x, y] = atlas.coords[id];
       const rect = frame.getBoundingClientRect();
-      scale = Math.max(scale, 1.1);
+      scale = Math.max(scale, isMobile() ? 0.95 : 1.1);
       tx = rect.width / 2 - x * scale;
-      ty = rect.height / 2 - y * scale;
+      const centerY = isMobile() ? (100 + rect.height * 0.42) / 2 : rect.height / 2;
+      ty = centerY - y * scale;
     }
 
     function updateUrlHash(hash) {
@@ -913,39 +1056,133 @@
       if (id) selectPlace(id, { pan: true });
     });
 
-    frame.addEventListener("mousedown", ({ clientX: x, clientY: y }) => {
-      drag = { x, y, offsetX: x - tx, offsetY: y - ty, moved: false };
+    const pointers = new Map();
+    let pinch = null;
+    let lastTap = { time: 0, x: 0, y: 0 };
+
+    frame.addEventListener("pointerdown", e => {
+      if (e.button && e.button !== 0) return;
+      searchResults.classList.remove("open");
+      frame.setPointerCapture(e.pointerId);
+      pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      if (pointers.size === 1) {
+        drag = { id: e.pointerId, x: e.clientX, y: e.clientY, offsetX: e.clientX - tx, offsetY: e.clientY - ty, moved: false, type: e.pointerType };
+        pinch = null;
+      } else if (pointers.size === 2) {
+        const [a, b] = [...pointers.values()];
+        drag = null;
+        pinch = {
+          dist: Math.hypot(b.x - a.x, b.y - a.y) || 1,
+          midX: (a.x + b.x) / 2,
+          midY: (a.y + b.y) / 2,
+          scale,
+          tx,
+          ty,
+        };
+      }
     });
-    window.addEventListener("mousemove", ({ clientX: x, clientY: y }) => {
-      if (drag) {
-        const dx = x - drag.x, dy = y - drag.y;
-        if (!drag.moved && Math.hypot(dx, dy) <= 4) return;
+
+    frame.addEventListener("pointermove", e => {
+      if (pointers.has(e.pointerId)) {
+        pointers.set(e.pointerId, { x: e.clientX, y: e.clientY });
+      }
+      if (pointers.size === 2 && pinch) {
+        const [a, b] = [...pointers.values()];
+        const dist = Math.hypot(b.x - a.x, b.y - a.y) || 1;
+        const midX = (a.x + b.x) / 2;
+        const midY = (a.y + b.y) / 2;
+        const rect = frame.getBoundingClientRect();
+        const newScale = Math.max(0.25, Math.min(6, pinch.scale * (dist / pinch.dist)));
+        const originX = pinch.midX - rect.left;
+        const originY = pinch.midY - rect.top;
+        const curX = midX - rect.left;
+        const curY = midY - rect.top;
+        tx = curX - (originX - pinch.tx) * (newScale / pinch.scale);
+        ty = curY - (originY - pinch.ty) * (newScale / pinch.scale);
+        scale = newScale;
+        requestDraw();
+        return;
+      }
+      if (drag && drag.id === e.pointerId) {
+        const dx = e.clientX - drag.x, dy = e.clientY - drag.y;
+        const slop = drag.type === "touch" ? 8 : 4;
+        if (!drag.moved && Math.hypot(dx, dy) <= slop) return;
         drag.moved = true;
-        tx = x - drag.offsetX;
-        ty = y - drag.offsetY;
-      } else {
-        const hit = pickNode(x, y);
+        tx = e.clientX - drag.offsetX;
+        ty = e.clientY - drag.offsetY;
+        requestDraw();
+      } else if (e.pointerType === "mouse") {
+        const hit = pickNode(e.clientX, e.clientY);
         if (hit === hoveredNodeId) return;
         hoveredNodeId = hit;
         frame.style.cursor = hit ? "pointer" : "grab";
+        requestDraw();
       }
-      requestDraw();
     });
-    window.addEventListener("mouseup", e => {
-      if (drag && !drag.moved) selectPlace(pickNode(e.clientX, e.clientY));
+
+    function endPointer(e) {
+      const wasDrag = drag && drag.id === e.pointerId ? drag : null;
+      pointers.delete(e.pointerId);
+      if (pointers.size < 2) pinch = null;
+      if (pointers.size === 1) {
+        const [remId, pt] = [...pointers.entries()][0];
+        drag = { id: remId, x: pt.x, y: pt.y, offsetX: pt.x - tx, offsetY: pt.y - ty, moved: true, type: e.pointerType };
+        return;
+      }
       drag = null;
-    });
-    frame.addEventListener("wheel", (e) => {
+      if (wasDrag && !wasDrag.moved && e.type === "pointerup") {
+        const touchPad = e.pointerType === "touch" ? 10 : 0;
+        const hit = pickNode(e.clientX, e.clientY, touchPad);
+        const now = Date.now();
+        if (!hit && e.pointerType === "touch" && now - lastTap.time < 320 && Math.hypot(e.clientX - lastTap.x, e.clientY - lastTap.y) < 30) {
+          zoomAt(1.65, e.clientX, e.clientY);
+          lastTap = { time: 0, x: 0, y: 0 };
+          return;
+        }
+        lastTap = { time: now, x: e.clientX, y: e.clientY };
+        selectPlace(hit, { pan: Boolean(hit) && isMobile() });
+      }
+    }
+
+    frame.addEventListener("pointerup", endPointer);
+    frame.addEventListener("pointercancel", endPointer);
+
+    frame.addEventListener("wheel", e => {
       e.preventDefault();
-      const rect = canvas.getBoundingClientRect();
-      const mx = e.clientX - rect.left, my = e.clientY - rect.top;
-      const factor = Math.exp(-e.deltaY * 0.0018);
-      const newScale = Math.max(0.25, Math.min(6, scale * factor));
-      tx = mx - (mx - tx) * (newScale / scale);
-      ty = my - (my - ty) * (newScale / scale);
-      scale = newScale;
-      requestDraw();
+      zoomAt(Math.exp(-e.deltaY * 0.0018), e.clientX, e.clientY);
     }, { passive: false });
+
+    document.getElementById("zoomIn").addEventListener("click", () => {
+      const r = frame.getBoundingClientRect();
+      zoomAt(1.35, r.left + r.width / 2, r.top + r.height / 2);
+    });
+    document.getElementById("zoomOut").addEventListener("click", () => {
+      const r = frame.getBoundingClientRect();
+      zoomAt(1 / 1.35, r.left + r.width / 2, r.top + r.height / 2);
+    });
+    document.getElementById("zoomFit").addEventListener("click", fitMap);
+
+    searchResults.addEventListener("click", event => {
+      const id = event.target.closest("[data-search-place]")?.dataset.searchPlace;
+      if (!id) return;
+      search.value = "";
+      filterPlaces();
+      search.blur();
+      selectPlace(id, { pan: true });
+    });
+    search.addEventListener("focus", renderSearchResults);
+    search.addEventListener("keydown", e => {
+      if (e.key === "Enter" && visibleNodes.length) {
+        const id = visibleNodes[0].id;
+        search.value = "";
+        filterPlaces();
+        search.blur();
+        selectPlace(id, { pan: true });
+      } else if (e.key === "Escape") {
+        searchResults.classList.remove("open");
+        search.blur();
+      }
+    });
 
     document.getElementById("closeDrawer").addEventListener("click", () => selectPlace(null));
     search.addEventListener("input", filterPlaces);
